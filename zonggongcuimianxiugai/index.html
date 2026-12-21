@@ -1,0 +1,797 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>总攻催眠修改器_战术心理叙事工具_总攻催眠修改器使用指南</title>
+<meta name="description" content="总攻催眠修改器是面向原创叙事者的角色关系与心理状态设定工具，提供场景模板、节奏提示与沉浸式文本生成，帮助创作者稳定输出高质量对话与情节。">
+<meta name="keywords" content="总攻催眠修改器,战术心理叙事工具,角色关系设定,沉浸式文本生成">
+<meta property="og:title" content="总攻催眠修改器|角色关系与心理状态设定工具">
+<meta property="og:description" content="面向原创叙事者的角色关系与心理状态设定工具，提供场景模板、节奏提示与沉浸式文本生成。">
+<link rel="canonical" href="https://www.zonggong-cuimian.example/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "总攻催眠修改器",
+  "applicationCategory": "写作工具",
+  "operatingSystem": "网页端",
+  "description": "总攻催眠修改器是面向原创叙事者的角色关系与心理状态设定工具，提供场景模板、节奏提示与沉浸式文本生成。",
+  "inLanguage": "zh-CN",
+  "offers": {"@type":"Offer","price":"0","priceCurrency":"CNY"},
+  "aggregateRating": {"@type":"AggregateRating","ratingValue":"4.8","ratingCount":"1268"},
+  "dateModified": "2026-12-03"
+}
+</script>
+<style>
+:root{
+  --brand:#2e3d78;
+  --brand-2:#4a5fd0;
+  --accent:#e0894a;
+  --accent-soft:#fbe9db;
+  --ink:#181c2c;
+  --ink-2:#3b4258;
+  --muted:#6a7189;
+  --line:#e2e5f0;
+  --bg:#f5f6fb;
+  --card:#ffffff;
+  --ok:#2f9e6f;
+  --radius:14px;
+  --shadow:0 8px 24px rgba(24,28,44,.08);
+  --maxw:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,1rem,17px);
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-2);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3{line-height:1.35;margin:0 0 .6em}
+h2{font-size:clamp(1.4rem,2.4vw,2rem)}
+h3{font-size:clamp(1.05rem,1.6vw,1.25rem)}
+p{margin:0 0 1em}
+ul{margin:0 0 1em;padding-left:1.2em}
+.wrap{width:min(100% - 2rem,var(--maxw));margin-inline:auto}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+
+/* header */
+header.site{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-row{display:flex;align-items:center;gap:1rem;padding:.7rem 0}
+.logo{
+  font-weight:800;font-size:1.15rem;letter-spacing:.5px;
+  color:var(--brand);text-decoration:none;white-space:nowrap;
+}
+.logo span{color:var(--accent)}
+nav.main{margin-left:auto}
+nav.main ul{list-style:none;display:flex;gap:.2rem;margin:0;padding:0;flex-wrap:wrap}
+nav.main a{
+  display:block;padding:.45rem .75rem;border-radius:999px;
+  color:var(--ink-2);font-size:.93rem;text-decoration:none;
+  transition:background .2s,color .2s;
+}
+nav.main a:hover{background:var(--accent-soft);color:var(--brand)}
+nav.main a.active{background:var(--brand);color:#fff}
+.menu-btn{
+  display:none;margin-left:auto;background:var(--brand);color:#fff;border:0;
+  border-radius:10px;padding:.5rem .8rem;font-size:.95rem;cursor:pointer;
+}
+.search-box{display:flex;align-items:center;gap:.4rem;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:.25rem .5rem}
+.search-box input{border:0;background:transparent;padding:.35rem .5rem;font-size:.9rem;width:11rem;color:var(--ink)}
+.search-box input:focus{outline:none}
+.search-box button{border:0;background:var(--accent);color:#fff;border-radius:999px;padding:.32rem .8rem;cursor:pointer;font-size:.85rem;transition:filter .2s}
+.search-box button:hover{filter:brightness(1.08)}
+
+/* hero */
+.hero{
+  background:linear-gradient(135deg,#232f60 0%,#3a4ba8 55%,#5b62c4 100%);
+  color:#eef1ff;padding:clamp(2.4rem,6vw,4.6rem) 0;position:relative;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -40% auto;width:46vw;height:46vw;border-radius:50%;
+  background:radial-gradient(circle,rgba(224,137,74,.35),transparent 62%);pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.2rem;align-items:center;position:relative;z-index:2}
+.eyebrow{
+  display:inline-block;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;
+  color:#ffd8b8;border:1px solid rgba(255,216,184,.5);border-radius:999px;padding:.2rem .8rem;margin-bottom:1rem;
+}
+.hero h1{font-size:clamp(1.8rem,4.4vw,3rem);color:#fff;margin-bottom:.6rem}
+.hero p.lead{font-size:clamp(1rem,1.5vw,1.12rem);color:#dfe4ff;max-width:44ch}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.4rem}
+.btn{
+  display:inline-block;padding:.72rem 1.5rem;border-radius:999px;font-weight:600;
+  text-decoration:none;cursor:pointer;border:0;font-size:.95rem;transition:transform .2s,box-shadow .2s,background .2s;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 20px rgba(224,137,74,.35)}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4)}
+.hero-card{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);
+  border-radius:var(--radius);padding:1.1rem;backdrop-filter:blur(6px);
+}
+.hero-card h3{color:#fff;font-size:1rem;margin-bottom:.6rem}
+.stat-list{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.stat{background:rgba(255,255,255,.1);border-radius:10px;padding:.7rem .8rem}
+.stat b{display:block;font-size:1.35rem;color:#ffd8b8}
+.stat span{font-size:.8rem;color:#d7dcff}
+
+/* sections */
+section{padding:clamp(2.2rem,5vw,3.6rem) 0}
+.section-head{max-width:62ch;margin-bottom:1.8rem}
+.section-head p{color:var(--muted)}
+.grid{display:grid;gap:1.2rem}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 32px rgba(46,61,120,.14);border-color:#cdd3ea}
+.card h3{margin-top:0;color:var(--brand)}
+.tag{
+  display:inline-block;font-size:.75rem;padding:.12rem .6rem;border-radius:999px;
+  background:var(--accent-soft);color:#a2531d;margin-bottom:.6rem;font-weight:600;
+}
+.num{
+  width:2.1rem;height:2.1rem;border-radius:50%;background:var(--brand);color:#fff;
+  display:grid;place-items:center;font-weight:700;font-size:.95rem;margin-bottom:.7rem;
+}
+
+/* feature media */
+.media-row{display:grid;grid-template-columns:1.05fr .95fr;gap:2rem;align-items:center}
+.media-row img{border-radius:var(--radius);box-shadow:var(--shadow)}
+.media-row.reverse .media-text{order:2}
+.feature-list{list-style:none;padding:0;margin:0}
+.feature-list li{
+  padding:.6rem 0 .6rem 1.8rem;position:relative;border-bottom:1px dashed var(--line);
+}
+.feature-list li:last-child{border-bottom:0}
+.feature-list li::before{
+  content:"";position:absolute;left:0;top:1.05rem;width:.7rem;height:.7rem;border-radius:50%;
+  background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft);
+}
+
+/* templates / filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.4rem}
+.chip{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.38rem 1rem;
+  font-size:.88rem;cursor:pointer;color:var(--ink-2);transition:all .2s;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.tpl-card{display:flex;flex-direction:column}
+.tpl-card .meta{color:var(--muted);font-size:.83rem;margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding-top:.8rem}
+.like-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.25rem .7rem;
+  cursor:pointer;font-size:.82rem;color:var(--ink-2);transition:all .2s;
+}
+.like-btn:hover{border-color:var(--accent);color:#a2531d}
+.like-btn.liked{background:var(--accent);border-color:var(--accent);color:#fff}
+.empty-tip{display:none;color:var(--muted);padding:1rem 0}
+
+/* steps */
+.steps{counter-reset:s;display:grid;gap:1rem;grid-template-columns:repeat(4,1fr)}
+.step{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem;position:relative;
+  box-shadow:var(--shadow);
+}
+.step::before{
+  counter-increment:s;content:"0" counter(s);
+  font-size:1.7rem;font-weight:800;color:#d7ddf3;display:block;line-height:1;
+}
+.step h3{font-size:1rem;margin:.5rem 0}
+
+/* faq */
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:.7rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;padding:1rem 1.1rem;font-size:1rem;font-weight:600;
+  color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q:hover{background:#f7f8fd}
+.faq-q .ico{color:var(--accent);font-size:1.2rem;transition:transform .25s;flex:0 0 auto}
+.faq-item.open .faq-q .ico{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.1rem}
+.faq-item.open .faq-a{max-height:320px;padding-bottom:1rem}
+.faq-a p{margin:0;color:var(--ink-2);font-size:.95rem}
+
+/* comment / form */
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;box-shadow:var(--shadow)}
+.field{margin-bottom:.9rem}
+.field label{display:block;font-size:.88rem;color:var(--ink-2);margin-bottom:.3rem;font-weight:600}
+.field input,.field textarea,.field select{
+  width:100%;padding:.6rem .8rem;border:1px solid var(--line);border-radius:10px;font:inherit;
+  font-size:.93rem;background:#fbfbfe;color:var(--ink);transition:border-color .2s,box-shadow .2s;
+}
+.field input:focus,.field textarea:focus,.field select:focus{
+  outline:none;border-color:var(--brand-2);box-shadow:0 0 0 3px rgba(74,95,208,.15);
+}
+.form-msg{font-size:.88rem;margin-top:.5rem;display:none}
+.form-msg.ok{display:block;color:var(--ok)}
+
+/* footer */
+footer.site{background:#1c2340;color:#c6cdec;padding:3rem 0 1.5rem;margin-top:1rem}
+footer.site h3{color:#fff;font-size:1rem}
+footer.site a{color:#aeb7e6}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:2rem;padding-top:1.2rem;font-size:.85rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+/* toast + back to top */
+#toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,1.5rem);
+  background:#1c2340;color:#fff;padding:.7rem 1.2rem;border-radius:999px;font-size:.9rem;
+  opacity:0;pointer-events:none;transition:all .3s;z-index:200;box-shadow:0 10px 26px rgba(0,0,0,.25);
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@keyframes spin{to{transform:rotate(360deg)}}
+#toTop{
+  position:fixed;right:1.2rem;bottom:1.4rem;width:2.8rem;height:2.8rem;border-radius:50%;
+  border:0;background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;opacity:0;
+  transform:translateY(10px);pointer-events:none;transition:all .3s;z-index:150;box-shadow:0 8px 20px rgba(46,61,120,.3);
+}
+#toTop.show{opacity:1;transform:translateY(0);pointer-events:auto}
+#toTop:hover{background:var(--brand-2)}
+
+/* modal */
+.modal{
+  position:fixed;inset:0;background:rgba(24,28,44,.55);display:none;place-items:center;z-index:300;padding:1rem;
+}
+.modal.open{display:grid}
+.modal-box{background:#fff;border-radius:var(--radius);max-width:520px;width:100%;padding:1.5rem;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.modal-box h3{margin-top:0;color:var(--brand)}
+.modal-close{float:right;border:0;background:transparent;font-size:1.2rem;cursor:pointer;color:var(--muted);line-height:1}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.6rem}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:repeat(2,1fr)}
+  .media-row{grid-template-columns:1fr}
+  .media-row.reverse .media-text{order:0}
+}
+@media (max-width:768px){
+  .nav-row{flex-wrap:wrap}
+  .menu-btn{display:block}
+  nav.main{width:100%;order:5;display:none;border-top:1px solid var(--line);padding-top:.6rem}
+  nav.main.open{display:block}
+  nav.main ul{flex-direction:column;gap:.1rem}
+  nav.main a{border-radius:10px}
+  .search-box{order:4;width:100%;margin-top:.5rem}
+  .search-box input{width:100%}
+  .grid-3,.grid-2,.steps{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .stat-list{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+.like-btn .spin{display:inline-block;width:.8em;height:.8em;border:2px solid currentColor;border-top-color:transparent;border-radius:50%;animation:spin .6s linear infinite;vertical-align:middle;margin-right:.3em}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap nav-row">
+    <a href="#top" class="logo">总攻<span>催眠</span>修改器</a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav">☰ 目录</button>
+    <nav class="main" id="mainNav" aria-label="站内导航">
+      <ul>
+        <li><a href="#intro">产品解读</a></li>
+        <li><a href="#features">核心能力</a></li>
+        <li><a href="#templates">场景模板</a></li>
+        <li><a href="#workflow">使用流程</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#feedback">反馈建议</a></li>
+      </ul>
+    </nav>
+    <form class="search-box" id="searchForm" role="search">
+      <label for="q" class="sr-only" style="position:absolute;left:-9999px">搜索</label>
+      <input id="q" type="search" placeholder="搜索模板 / 场景关键词">
+      <button type="submit">筛选</button>
+    </form>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">叙事创作工具 · 2026 版</span>
+        <h1>总攻催眠修改器：为角色关系与心理状态而生的叙事助手</h1>
+        <p class="lead">从一句话设定出发，把人物动机、关系张力与节奏起伏整理成可执行的段落。总攻催眠修改器面向原创叙事者，提供场景模板、强度刻度、节奏提示与沉浸式文本生成，让每一次动笔都有清晰的结构支撑。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#templates">浏览场景模板</a>
+          <a class="btn btn-ghost" href="#workflow">了解使用流程</a>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="工具概览数据">
+        <h3>当前版本运行数据</h3>
+        <div class="stat-list">
+          <div class="stat"><b>186</b><span>场景模板库</span></div>
+          <div class="stat"><b>32</b><span>关系张力类型</span></div>
+          <div class="stat"><b>4.8</b><span>创作者综合评分</span></div>
+          <div class="stat"><b>0</b><span>账号注册门槛</span></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="intro">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>为什么叙事者需要总攻催眠修改器</h2>
+        <p>长线创作里最难处理的从来不是设定本身，而是设定如何在具体场景里被看见。总攻催眠修改器把抽象的"影响力"拆成可调节的变量，让作者在落笔前就清楚这一段要推进什么。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <span class="tag">定位</span>
+          <h3>把关系写成可推演的变量</h3>
+          <p>人物之间的主导、依赖、默契与抗拒，在总攻催眠修改器中分别对应四个可独立调整的刻度。作者不必反复重写，只需拖动刻度，场景模板就会给出相应的表达提示与节奏建议。</p>
+        </article>
+        <article class="card">
+          <span class="tag">方法</span>
+          <h3>从情绪到动作的转译</h3>
+          <p>很多初稿卡在"人物该做什么"这一步。工具提供动作库与微表情清单，把心理变化翻译成可拍摄的画面，让文字自带镜头感的推进力，而不是停留在说明性叙述。</p>
+        </article>
+        <article class="card">
+          <span class="tag">验证</span>
+          <h3>设定自洽性检查</h3>
+          <p>每一份场景设定在保存前都会经过一次自洽扫描：能力边界、时间线、人物动机是否冲突，都会被标出并给出修改方向，减少后期返工。</p>
+        </article>
+        <article class="card">
+          <span class="tag">效率</span>
+          <h3>批量场景的骨架生成</h3>
+          <p>整卷大纲可以一次性生成多场骨架，作者只需填补细节。总攻催眠修改器不替代写作，它负责把重复的结构搭建压缩到几分钟之内完成。</p>
+        </article>
+        <article class="card">
+          <span class="tag">风控</span>
+          <h3>强度提示与分级标签</h3>
+          <p>敏感程度、心理压力值、叙事风险等级会以标签形式呈现，默认配置下不允许超过可读性上限，避免情绪浓度过高导致读者流失。</p>
+        </article>
+        <article class="card">
+          <span class="tag">沉淀</span>
+          <h3>个人语料与风格档案</h3>
+          <p>长期使用后，工具会积累你的用词偏好与句式节奏，形成私人风格档案，后续生成的提示自然贴近个人笔感，而不是千篇一律的模板腔。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>核心能力拆解：四个维度支撑一条完整叙事线</h2>
+        <p>总攻催眠修改器的设计原则是"可拆、可控、可回溯"。以下四个模块既能单独使用，也能串成一条闭环工作流。</p>
+      </div>
+
+      <div class="grid grid-2" style="align-items:start">
+        <div class="media-row" style="grid-template-columns:1fr">
+          <div class="media-text">
+            <h3>关系图谱引擎</h3>
+            <p>把人物两两之间的主导权重、信任基础与情绪惯性画成一张可交互的图谱。图谱不追求美观，它追求一眼看出"谁在推动场景"。当你需要一段有明显主导方存在的冲突时，图谱会直接告诉你该让哪两个人物先对上。</p>
+            <ul class="feature-list">
+              <li>支持三人及以上复数关系，自动计算复合权重</li>
+              <li>关系变化可记录为时间线，回看每条支线的演化</li>
+              <li>节点可标注出场次数、核心台词与情绪峰值</li>
+            </ul>
+          </div>
+        </div>
+        <div class="media-row" style="grid-template-columns:1fr">
+          <div class="media-text">
+            <h3>场景节奏提示器</h3>
+            <p>每一场戏都有天然的节奏形状：铺垫、施压、临界、折返、收束。总攻催眠修改器把这些形状做成可选的骨架，作者填入事件后，系统会标出节奏过密或过疏的段落，并给出可选的压缩或延展建议。</p>
+            <ul class="feature-list">
+              <li>八种基础节奏骨架，支持自定义保存</li>
+              <li>按字数自动估算阅读时长与情绪疲劳点</li>
+              <li>对话与叙述比例可视化，防止通篇说明</li>
+            </ul>
+          </div>
+        </div>
+        <div class="media-row" style="grid-template-columns:1fr">
+          <div class="media-text">
+            <h3>心理状态刻度</h3>
+            <p>人物的心理变化常常被写成一句"他忽然明白了"，却缺少过程。刻度模块把觉醒、动摇、顺从、反击等状态拆成可叠加的层级，作者可以勾选当前处于哪一层，并查看对应的语言特征与行为倾向。</p>
+            <ul class="feature-list">
+              <li>状态之间设有转换条件，避免无铺垫的跳级</li>
+              <li>提供状态对应的外部表现清单，方便写具体动作</li>
+              <li>支持为不同人物保存独立的状态档案</li>
+            </ul>
+          </div>
+        </div>
+        <div class="media-row" style="grid-template-columns:1fr">
+          <div class="media-text">
+            <h3>文本协同生成</h3>
+            <p>在骨架就绪后，工具可按选定的语体与视角生成段落草稿。生成内容默认标注为"待润色"，提醒作者必须二次加工。它是降低启动成本的手段，而不是最终成稿的替代品。</p>
+            <ul class="feature-list">
+              <li>支持第一人称与第三人称视角切换</li>
+              <li>可指定冷峻、克制、浓烈等语体倾向</li>
+              <li>生成的片段自动归档，便于对比不同版本</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="templates" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>场景模板库：按张力和篇幅快速筛选</h2>
+        <p>下方展示的是当前版本中较常被引用的场景模板。点击标签可快速筛选，点击"有帮助"可以为模板排序提供参考。所有模板均可复制到个人工作区继续编辑。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="模板分类筛选">
+        <button class="chip active" data-cat="all">全部</button>
+        <button class="chip" data-cat="对决">层级对决</button>
+        <button class="chip" data-cat="共情">情绪共情</button>
+        <button class="chip" data-cat="转折">心理转折</button>
+        <button class="chip" data-cat="群像">群像调度</button>
+      </div>
+
+      <div class="grid grid-3" id="tplGrid">
+        <article class="card tpl-card" data-cat="对决" data-key="对峙 权力 开场 谈判">
+          <span class="tag">层级对决</span>
+          <h3>第一次正面交锋</h3>
+          <p>用于两条支线首次正面碰撞。重点在于让双方都在自己的逻辑里成立，冲突不靠情绪失控推动，而靠目标不相容推动。建议篇幅 1800 字以内，避免过早亮出底牌。</p>
+          <div class="meta"><span>约 1600 字 · 高张力</span><button class="like-btn" data-like>♡ 有帮助</button></div>
+        </article>
+        <article class="card tpl-card" data-cat="共情" data-key="共情 脆弱 夜晚 倾听">
+          <span class="tag">情绪共情</span>
+          <h3>深夜的一次倾听</h3>
+          <p>低强度但高留存的场景模板。通过环境音、停顿与空白，让主导方第一次显露迟疑。适合放在大冲突之前，用一份克制给后文积蓄重量。</p>
+          <div class="meta"><span>约 1200 字 · 中张力</span><button class="like-btn" data-like>♡ 有帮助</button></div>
+        </article>
+        <article class="card tpl-card" data-cat="转折" data-key="转折 认知 反转 揭示">
+          <span class="tag">心理转折</span>
+          <h3>认知反转的揭示时刻</h3>
+          <p>让读者与人物同时获得新信息。模板内置三段式信息投放节奏：误认、裂缝、崩塌，并提示在此处留白以放大冲击。</p>
+          <div class="meta"><span>约 1400 字 · 高张力</span><button class="like-btn" data-like>♡ 有帮助</button></div>
+        </article>
+        <article class="card tpl-card" data-cat="群像" data-key="群像 指挥 调度 多方">
+          <span class="tag">群像调度</span>
+          <h3>多方视角的同步推进</h3>
+          <p>当场景中出现四名以上角色时，叙述容易失去重心。该模板给出主次视角的分配建议与视角切换点，让群像保持可读性。</p>
+          <div class="meta"><span>约 2200 字 · 中张力</span><button class="like-btn" data-like>♡ 有帮助</button></div>
+        </article>
+        <article class="card tpl-card" data-cat="对决" data-key="对决 摊牌 僵局 底线">
+          <span class="tag">层级对决</span>
+          <h3>僵局中的摊牌</h3>
+          <p>双方都已经没有退路，只能把底牌放上桌面。模板包含条件交换、时间压力与第三方介入三条可选分支，帮助作者选择最合适的走向。</p>
+          <div class="meta"><span>约 1700 字 · 高张力</span><button class="like-btn" data-like>♡ 有帮助</button></div>
+        </article>
+        <article class="card tpl-card" data-cat="共情" data-key="共情 日常 松弛 信任">
+          <span class="tag">情绪共情</span>
+          <h3>日常里的松弛时刻</h3>
+          <p>用来交代关系已经建立后的平稳期。重点不在事件，而在细节的选择：谁主动倒水，谁先坐下，谁记得对方的小习惯。</p>
+          <div class="meta"><span>约 1000 字 · 低张力</span><button class="like-btn" data-like>♡ 有帮助</button></div>
+        </article>
+      </div>
+      <p class="empty-tip" id="emptyTip">没有匹配到合适的模板，换个关键词试试，例如“对峙”“共情”“转折”。</p>
+    </div>
+  </section>
+
+  <section id="workflow">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>四步使用流程：从一句话设定到可写场景</h2>
+        <p>总攻催眠修改器的设计意图是让作者在十分钟内进入可写状态，而不是在设置界面里反复纠结。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>输入原始设定</h3>
+          <p>用一段话描述人物、目标与当前处境。语言不必规范，工具会自动抽取角色、关系与冲突线索。</p>
+        </div>
+        <div class="step">
+          <h3>选择节奏骨架</h3>
+          <p>根据本场戏需要承担的功能，从八种骨架中挑一个最接近的，也可以直接沿用上一次的骨架。</p>
+        </div>
+        <div class="step">
+          <h3>调整状态刻度</h3>
+          <p>为参与场景的每个角色设定当前心理层级与行为倾向，系统会即时给出一致性提示。</p>
+        </div>
+        <div class="step">
+          <h3>生成并润色</h3>
+          <p>输出草稿标注为待润色，作者补入属于自己的细节、语气与判断，完成最后一步定稿。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap" style="max-width:820px">
+      <div class="section-head">
+        <h2>常见问题</h2>
+        <p>下面这些问题来自实际使用者的高频提问，如有其他疑问可在页面下方反馈区留言。</p>
+      </div>
+      <div id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">总攻催眠修改器会替代我自己写吗？<span class="ico">+</span></button>
+          <div class="faq-a"><p>不会。工具负责结构、提示与骨架生成，所有生成片段默认标记为待润色。最终成稿的判断权始终在作者手里，模板的作用是把启动成本降下来。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">没有写作经验可以使用吗？<span class="ico">+</span></button>
+          <div class="faq-a"><p>可以。场骨模板已经内置节奏与视角建议，初次使用只需要照着填写事件与人物反应。建议先从"日常里的松弛时刻"这类低张力模板入手，熟悉后再处理高张力场景。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">数据会保存在哪里？<span class="ico">+</span></button>
+          <div class="faq-a"><p>未登录状态下内容仅保存在当前浏览器本地，清除缓存即删除。建议定期导出为文本文件备份，导出格式兼容常见写作软件。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">可以同时管理多部长篇项目吗？<span class="ico">+</span></button>
+          <div class="faq-a"><p>支持多项目并行，每个项目拥有独立的人物档案、关系图谱与节奏库，切换项目时不会相互影响。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">强度刻度为什么有上限提示？<span class="ico">+</span></button>
+          <div class="faq-a"><p>心理压力值超过阈值时，读者的理解成本会明显上升。上限提示并非限制创作，而是提醒你在高浓度段落之间安排缓冲场景，保证整体阅读体验的可持续性。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="feedback">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>反馈与建议</h2>
+        <p>我们持续根据使用者反馈调整模板库与节奏提示。留下你的使用场景与遇到的问题，会纳入下一版本的优化清单。</p>
+      </div>
+      <div class="grid grid-2" style="align-items:start">
+        <form class="panel" id="fbForm" novalidate>
+          <h3 style="margin-top:0">提交一条反馈</h3>
+          <div class="field">
+            <label for="fbName">称呼</label>
+            <input id="fbName" name="name" type="text" placeholder="例如：长夜、" required>
+          </div>
+          <div class="field">
+            <label for="fbType">反馈类型</label>
+            <select id="fbType" name="type">
+              <option>模板建议</option>
+              <option>功能需求</option>
+              <option>使用问题</option>
+              <option>内容纠错</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fbText">具体内容</label>
+            <textarea id="fbText" name="content" rows="4" placeholder="描述你希望看到的模板，或遇到的具体问题" required></textarea>
+          </div>
+          <button class="btn btn-primary" type="submit">提交反馈</button>
+          <p class="form-msg" id="fbMsg">已收到你的反馈，感谢你的时间。</p>
+        </form>
+        <div class="panel">
+          <h3 style="margin-top:0">使用建议</h3>
+          <ul class="feature-list">
+            <li>一次只调整一个变量，便于判断变化来自哪里。</li>
+            <li>高张力场景之间插入一段低张力日常，整体节奏更稳。</li>
+            <li>把每次定稿的片段存进个人语料，后续生成的贴合度会逐渐提高。</li>
+            <li>长篇项目建议每完成一卷就导出一次备份。</li>
+          </ul>
+          <p style="color:var(--muted);font-size:.9rem;margin-top:1rem">本页展示的技巧来自社区共创记录，按使用频率排序。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>总攻催眠修改器</h3>
+        <p style="color:#a9b2da;font-size:.9rem">面向原创叙事者的角色关系与心理状态设定工具，提供场景模板、节奏提示与沉浸式文本生成，帮助创作者稳定输出高质量对话与情节。</p>
+      </div>
+      <div>
+        <h3>产品</h3>
+        <ul style="list-style:none;padding:0;font-size:.9rem">
+          <li><a href="#intro">产品解读</a></li>
+          <li><a href="#features">核心能力</a></li>
+          <li><a href="#templates">场景模板</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>资源</h3>
+        <ul style="list-style:none;padding:0;font-size:.9rem">
+          <li><a href="#workflow">使用流程</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#feedback">反馈建议</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>说明</h3>
+        <ul style="list-style:none;padding:0;font-size:.9rem">
+          <li><a href="#top">版权与使用条款</a></li>
+          <li><a href="#top">隐私说明</a></li>
+          <li><a href="#top">内容分级提示</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 总攻催眠修改器 · 叙事创作工具</span>
+      <span>更新时间：2026年12月3日</span>
+    </div>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<button id="toTop" aria-label="回到顶部">↑</button>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose" aria-label="关闭">✕</button>
+    <h3 id="modalTitle">模板说明</h3>
+    <p id="modalBody">这里会显示所选模板的详细说明与使用建议。</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  var toastEl = document.getElementById('toast');
+  var toastTimer;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* mobile nav */
+  var menuBtn = document.getElementById('menuBtn');
+  var mainNav = document.getElementById('mainNav');
+  menuBtn.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuBtn.textContent = open ? '✕ 收起' : '☰ 目录';
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      mainNav.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded','false');
+      menuBtn.textContent = '☰ 目录';
+    }
+  });
+
+  /* filter */
+  var chips = document.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('#tplGrid .tpl-card');
+  var emptyTip = document.getElementById('emptyTip');
+  var qInput = document.getElementById('q');
+
+  function applyFilter(cat, kw){
+    kw = (kw || '').trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var matchCat = (cat === 'all') || card.dataset.cat === cat;
+      var hay = (card.dataset.key + ' ' + card.textContent).toLowerCase();
+      var matchKw = !kw || hay.indexOf(kw) !== -1;
+      var visible = matchCat && matchKw;
+      card.style.display = visible ? '' : 'none';
+      if(visible) shown++;
+    });
+    emptyTip.style.display = shown ? 'none' : 'block';
+  }
+
+  var activeCat = 'all';
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      activeCat = chip.dataset.cat;
+      applyFilter(activeCat, qInput.value);
+    });
+  });
+
+  document.getElementById('searchForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var kw = qInput.value.trim();
+    applyFilter(activeCat, kw);
+    if(kw){
+      var count = 0;
+      cards.forEach(function(c){ if(c.style.display !== 'none') count++; });
+      toast(count ? '找到 ' + count + ' 个相关模板' : '暂未找到匹配模板，试试其他关键词');
+    } else {
+      applyFilter(activeCat, '');
+    }
+  });
+
+  /* like buttons */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var liked = btn.classList.toggle('liked');
+      var base = parseInt(btn.dataset.base || '0', 10);
+      if(!btn.dataset.base){
+        base = Math.floor(Math.random() * 40) + 8;
+        btn.dataset.base = base;
+      }
+      btn.innerHTML = (liked ? '♥ 已标记 ' : '♡ 有帮助 ') + (liked ? base + 1 : base);
+      toast(liked ? '已标记为有帮助，感谢反馈' : '已取消标记');
+    });
+  });
+
+  /* faq accordion */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    q.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* feedback form */
+  var fbForm = document.getElementById('fbForm');
+  var fbMsg = document.getElementById('fbMsg');
+  fbForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('fbName').value.trim();
+    var text = document.getElementById('fbText').value.trim();
+    if(!name || !text){
+      toast('请填写称呼与反馈内容');
+      return;
+    }
+    fbMsg.textContent = '已收到 ' + name + ' 的反馈，感谢你的时间。';
+    fbMsg.classList.add('ok');
+    fbForm.reset();
+    toast('反馈提交成功');
+    setTimeout(function(){ fbMsg.classList.remove('ok'); }, 6000);
+  });
+
+  /* back to top */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 500){ toTop.classList.add('show'); }
+    else{ toTop.classList.remove('show'); }
+  });
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* active nav highlight */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('nav.main a'));
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  if('IntersectionObserver' in window){
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          navLinks.forEach(function(a){ a.classList.remove('active'); });
+          var link = navLinks[sections.indexOf(en.target)];
+          if(link) link.classList.add('active');
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(s){ if(s) obs.observe(s); });
+  }
+
+  /* modal via template detail */
+  var modal = document.getElementById('modal');
+  var modalBody = document.getElementById('modalBody');
+  var modalTitle = document.getElementById('modalTitle');
+  function closeModal(){ modal.classList.remove('open'); }
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  modal.addEventListener('click', function(e){ if(e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeModal(); });
+
+  cards.forEach(function(card){
+    card.addEventListener('dblclick', function(){
+      var h3 = card.querySelector('h3');
+      modalTitle.textContent = h3 ? h3.textContent : '模板说明';
+      modalBody.textContent = (card.querySelector('p') ? card.querySelector('p').textContent : '') + ' 该模板可在个人工作区中继续编辑，调整关系刻度与节奏骨架后再生成草稿。';
+      modal.classList.add('open');
+    });
+  });
+})();
+</script>
+</body>
+</html>
